@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golem Ecosystem Fund</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            color: #2d3748;
+            background: #f5f5f5;
+        }
+
+        body,
+        html {
+            font-family: 'Inter 24pt', 'Inter', sans-serif;
+        }
+
+        body,
+        p,
+        a,
+        button,
+        input,
+        textarea,
+        select,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        li,
+        span,
+        div,
+        label {
+            font-family: 'Inter 24pt', 'Inter', sans-serif !important;
+        }
+
+        nav {
+            background: #2d3748;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            width: 140px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a,
+        .nav-links label {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links label:hover {
+            opacity: 0.7;
+        }
+
+        .hero-section {
+            background: url('https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/668fb975ac698b190dcae3a3_Golem%20Blog%201%20(3).jpg') center/cover no-repeat;
+            padding: 80px 50px 120px;
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-section h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 72px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 40px;
+            line-height: 1.1;
+        }
+
+        .hero-section h2 {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 20px;
+            font-weight: 400;
+            color: white;
+            margin-bottom: 60px;
+        }
+
+        .projects-carousel {
+            position: relative;
+            padding: 0 80px;
+        }
+
+        .carousel-wrapper {
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card {
+            min-width: calc(25% - 22.5px);
+            background: white;
+            padding: 35px 30px;
+            flex-shrink: 0;
+        }
+
+        .project-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+
+        .allocation {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .allocation svg {
+            width: 20px;
+            height: 20px;
+            fill: #999;
+        }
+
+        .allocation span {
+            font-weight: 600;
+            color: #3d3dff;
+        }
+
+        .carousel-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .carousel-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 15px;
+            font-family: 'Roboto Mono', monospace;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background: #3d3dff;
+        }
+
+        .stats-section {
+            background: white;
+            padding: 80px 50px;
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .stats-left p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .stats-left a {
+            color: #3d3dff;
+            text-decoration: none;
+        }
+
+        .stats-left .highlight {
+            font-size: 18px;
+            margin-top: 30px;
+        }
+
+        .apply-btn {
+            background: #e8eaf6;
+            color: #3d3dff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Roboto Mono', monospace;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.3s;
+        }
+
+        .apply-btn:hover {
+            background: #d1d5f7;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 30px 25px;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-card .value {
+            font-family: 'Inter', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #3d3dff;
+        }
+
+        .projects-carousel input[type="radio"] {
+            display: none;
+        }
+
+        .allocation img {
+            width: 20px;
+            height: 20px;
+        }
+
+        #carousel-slide1:checked~.carousel-wrapper .carousel-track {
+            transform: translateX(0);
+        }
+
+        #carousel-slide2:checked~.carousel-wrapper .carousel-track {
+            transform: translateX(calc(-100% - 30px));
+        }
+
+        #carousel-slide1:checked~.carousel-nav .carousel-dots label:nth-child(1),
+        #carousel-slide2:checked~.carousel-nav .carousel-dots label:nth-child(2) {
+            background: #3d3dff;
+        }
+
+        #carousel-slide1:checked~.carousel-nav .carousel-btn-prev {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        #carousel-slide2:checked~.carousel-nav .carousel-btn-next {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        @media (max-width: 968px) {
+            .project-card {
+                min-width: calc(50% - 15px);
+            }
+
+            #carousel-slide2:checked~.carousel-wrapper .carousel-track {
+                transform: translateX(calc(-50% - 15px));
+            }
+        }
+
+        .highlighted-section {
+            background: #f5f5f5;
+            padding: 80px 50px;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 60px;
+        }
+
+        .project-slider {
+            position: relative;
+        }
+
+        .project-slider input[type="radio"] {
+            display: none;
+        }
+
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 50%;
+
+        }
+
+        .slider-wrapper {
+            overflow: hidden;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        #slide1:checked~.slider-wrapper .slider-track {
+            transform: translateX(0);
+        }
+
+        #slide2:checked~.slider-wrapper .slider-track {
+            transform: translateX(-100%);
+        }
+
+        #slide3:checked~.slider-wrapper .slider-track {
+            transform: translateX(-200%);
+        }
+
+        .slide {
+            min-width: 100%;
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            background: #ccc;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .slide-image {
+            width: 70%;
+            height: auto;
+        }
+
+        .view-details-btn {
+            background-color: #181ea9;
+            color: white;
+            width: 120px;
+            height: 30px;
+        }
+
+        #slide1:checked~.slider-controls label:nth-child(1),
+        #slide2:checked~.slider-controls label:nth-child(2),
+        #slide3:checked~.slider-controls label:nth-child(3) {
+            background: #3d3dff;
+        }
+
+        .support-section {
+            background: white;
+            padding: 80px 50px;
+        }
+
+        .support-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .support-content h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 40px;
+        }
+
+        .support-content p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .support-content ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .support-content ul li {
+            font-size: 15px;
+            line-height: 2;
+            color: #555;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .support-content ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #3d3dff;
+            font-weight: bold;
+        }
+
+        .reveal-btn {
+            background: none;
+            border: none;
+            color: #2d3748;
+            font-size: 15px;
+            font-family: 'Roboto Mono', monospace;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .support-image {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .support-image img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .accordion {
+            margin-top: 30px;
+        }
+
+        .accordion-item {
+            border: 1px solid #e2e8f0;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 25px 30px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: #f9fafb;
+        }
+
+        .accordion-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .accordion-icon {
+            font-size: 20px;
+            color: #999;
+        }
+
+        .rfp-section {
+            background: #f5f5f5;
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .rfp-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .rfp-content h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+
+        .rfp-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .github-btn {
+            background: #3d3dff;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Roboto Mono', monospace;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            transition: background 0.3s;
+        }
+
+        .github-btn:hover {
+            background: #2d2dcc;
+        }
+
+        .apply-section {
+            background: white;
+            padding: 80px 50px;
+        }
+
+        .apply-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 80px;
+        }
+
+        .apply-left h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+
+        .apply-left p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .submit-btn {
+            background: #3d3dff;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Roboto Mono', monospace;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #2d2dcc;
+        }
+
+        .apply-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .step-card {
+            background: #f9fafb;
+            padding: 35px 40px;
+            border-left: 4px solid #3d3dff;
+        }
+
+        .step-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .step-number {
+            color: #3d3dff;
+            font-size: 18px;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        .step-card p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .requirements-section {
+            background: #f5f5f5;
+            padding: 80px 50px;
+        }
+
+        .requirements-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .requirement-box {
+            background: white;
+            padding: 45px 40px;
+        }
+
+        .requirement-box h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .requirement-box p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        .cta-section {
+            background: #2d3748 url('https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac6e245b9548c60752e_62446d07873fdeddbabcb909_Artboard%203%201.svg') right center no-repeat;
+            background-size: contain;
+            padding: 70px 50px;
+            margin: 80px 50px;
+        }
+
+        .cta-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cta-text {
+            max-width: 700px;
+        }
+
+        .cta-text .accelerate {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-text .accelerate::before {
+            content: '⏱';
+            font-size: 18px;
+        }
+
+        .cta-text h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .cta-text p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-btn {
+            background: #3d3dff;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .cta-btn:hover {
+            background: #2d2dcc;
+        }
+
+        #glm-modal-toggle {
+            display: none;
+        }
+
+        .glm-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        #glm-modal-toggle:checked~.glm-modal-overlay {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .glm-modal-container {
+            display: flex;
+            width: 1100px;
+            height: 600px;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .glm-modal-left {
+            width: 55%;
+            padding: 22px 45px 40px 50px;
+            background: white;
+            overflow-y: auto;
+        }
+
+        .glm-modal-left h2 {
+            font-size: 52px;
+            color: #3d3dff;
+            font-weight: 400;
+            margin-bottom: 35px;
+            line-height: 1.1;
+        }
+
+        .glm-modal-description {
+            color: #4a5568;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .glm-modal-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 35px;
+        }
+
+        .glm-modal-links a {
+            color: #3d3dff;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .glm-modal-links a::after {
+            content: ' ↗';
+        }
+
+        .glm-migration {
+            margin-bottom: 35px;
+        }
+
+        .glm-migration p {
+            color: #4a5568;
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .glm-migration a {
+            color: #3d3dff;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .glm-migration a::after {
+            content: ' ↗';
+        }
+
+        .glm-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .glm-tab {
+            color: #3d3dff;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 10px 20px;
+            background: #f0f0f5;
+            border-radius: 6px;
+        }
+
+        .glm-markets-title {
+            color: #3d3dff;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .glm-markets-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px 20px;
+        }
+
+        .glm-market-logo {
+            height: 25px;
+        }
+
+        .glm-market-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .glm-modal-right {
+            width: 45%;
+            background: linear-gradient(160deg, #536171 0%, #394554 100%);
+            padding: 45px 45px 50px 45px;
+            color: white;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .glm-modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 36px;
+            height: 36px;
+            border: 2px solid white;
+            border-radius: 50%;
+            background: transparent;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .glm-modal-close:hover {
+            background: white;
+            color: #394554;
+        }
+
+        .glm-modal-right h2 {
+            font-size: 34px;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 170px;
+            margin-top: 20px;
+        }
+
+        .glm-onboarding-text {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: #e2e8f0;
+        }
+
+        .glm-cta-button {
+            background: white;
+            color: #2d3748;
+            border: none;
+            padding: 16px 40px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 50px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer {
+            background: #fafafa;
+            padding: 0;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer-top {
+            padding: 50px 0 30px;
+            text-align: right;
+            border-bottom: 1px solid #d5d5d5;
+        }
+
+        .back-to-top {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .back-to-top:hover {
+            color: #000;
+        }
+
+        .footer-content {
+            padding: 70px 0 60px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 80px;
+        }
+
+        .footer-column h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 24px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 14px;
+        }
+
+        .footer-column ul li a {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #000;
+        }
+
+        .footer-bottom {
+            padding: 35px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #d5d5d5;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 13px;
+            color: #999;
+        }
+
+        .made-with {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .swiss-flag {
+            font-size: 16px;
+        }
+
+        .fab-fa-youtube {
+            width: 30px;
+            height: 30px;
+            font: 300;
+        }
+
+        @media (max-width: 968px) {
+            .hero-section h1 {
+                font-size: 48px;
+            }
+
+            .project-card {
+                min-width: calc(50% - 15px);
+            }
+
+            .stats-container,
+            .support-grid,
+            .apply-grid,
+            .requirements-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .slide {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-content {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html"><img
+                src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/62446d07873fde3688bcb8f6_Golem_Logo_Negative_RGB.svg"
+                alt="" class="logo"></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="./docs.html">Docs</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="ecosystem.html">Ecosystem</a></li>
+            <li><label for="glm-modal-toggle">GLM Token</label></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="careers.html">Careers</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section with Project Carousel -->
+    <!-- Hero Section with Project Carousel -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Golem Ecosystem Fund</h1>
+            <h2>Supported projects</h2>
+
+            <div class="projects-carousel">
+                <input type="radio" name="carousel-slide" id="carousel-slide1" checked>
+                <input type="radio" name="carousel-slide" id="carousel-slide2">
+
+                <div class="carousel-wrapper">
+                    <div class="carousel-track">
+                        <div class="project-card">
+                            <h3>Vanity.Market</h3>
+                            <div class="allocation">
+                                <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac3e245b9548c6072d9_simple-icons_ethereum1.svg"
+                                    alt="">
+                                Allocated Funds: <span>50 ETH</span>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <h3>L3 Block Explorer</h3>
+                            <div class="allocation">
+                                <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac3e245b9548c6072d9_simple-icons_ethereum1.svg"
+                                    alt="">
+                                Allocated Funds: <span>15 ETH</span>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <h3>Keccak optimization</h3>
+                            <div class="allocation">
+                                <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac3e245b9548c6072d9_simple-icons_ethereum1.svg"
+                                    alt="">
+                                Allocated Funds: <span>50 ETH</span>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <h3>Satori</h3>
+                            <div class="allocation">
+                                <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac3e245b9548c6072d9_simple-icons_ethereum1.svg"
+                                    alt="">
+                                Allocated Funds: <span>20 ETH</span>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <h3>Clan</h3>
+                            <div class="allocation">
+                                <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac3e245b9548c6072d9_simple-icons_ethereum1.svg"
+                                    alt="">
+                                Allocated Funds: <span>600 ETH</span>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <h3>Web 3 Pi</h3>
+                            <div class="allocation">
+                                <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac3e245b9548c6072d9_simple-icons_ethereum1.svg"
+                                    alt="">
+                                Allocated Funds: <span>150 ETH</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-nav">
+                    <label for="carousel-slide1" class="carousel-btn carousel-btn-prev">← Previous</label>
+                    <div class="carousel-dots">
+                        <label for="carousel-slide1" class="dot"></label>
+                        <label for="carousel-slide2" class="dot"></label>
+                    </div>
+                    <label for="carousel-slide2" class="carousel-btn carousel-btn-next">Next →</label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stats-left">
+                <p>We are creating an ecosystem that supports developers, researchers, and entrepreneurs to realize
+                    their visions that align with Golem's values. Our goal is to grow <a href="#">the Golem Network
+                        ecosystem</a> and fund builders developing decentralized solutions.</p>
+
+                <p class="highlight">To initiate this effort we've staked <strong>40,000 ETH</strong>. Currently,
+                    <strong>75% of the rewards</strong> from this pool are dedicated to support beneficiaries, with
+                    potential adjustments based on program performance.
+                </p>
+
+                <button class="apply-btn">Apply now</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac3e245b9548c6072d9_simple-icons_ethereum1.svg"
+                            alt=""> Available Funds</h3>
+                    <div class="value">358.49 ETH</div>
+                </div>
+                <div class="stat-card">
+                    <h3><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac4e245b9548c607390_hub_24dp_5F6368_FILL0_wght300_GRAD0_opsz24.svg"
+                            alt=""> Allocated Funds</h3>
+                    <div class="value">885.00 ETH</div>
+                </div>
+                <div class="stat-card">
+                    <h3><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac3e245b9548c60735c_psychiatry_24dp_5F6368_FILL0_wght300_GRAD0_opsz24.svg"
+                            alt=""> Generated Yield</h3>
+                    <div class="value">1,657.99 ETH</div>
+                </div>
+                <div class="stat-card">
+                    <h3><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac4e245b9548c6073cd_assured_workload_24dp_5F6368_FILL0_wght300_GRAD0_opsz24%201.svg"
+                            alt=""> Total Funds Staked</h3>
+                    <div class="value">40 000 ETH</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlighted Projects Slider -->
+    <!-- Highlighted Projects Slider -->
+    <section class="highlighted-section">
+        <div class="section-container">
+            <h2 class="section-title">Highlighted Projects</h2>
+
+            <div class="project-slider">
+                <label for="">
+                    <input type="radio" name="project-slide" id="slide1" checked>
+                    <input type="radio" name="project-slide" id="slide2">
+                    <input type="radio" name="project-slide" id="slide3">
+
+                    <div class="slider-wrapper">
+                        <div class="slider-track">
+                            <!-- Slide 1 -->
+                            <div class="slide">
+                                <div class="slide-content">
+                                    <h3>Vanity.Market</h3>
+                                    <span class="status-badge">Ongoing</span>
+                                    <p>Vanity.Market is a centralized service which allows Ethereum users to obtain
+                                        "pretty" Externally Owned Account (EOA) and contract accounts' addresses.</p>
+                                    <div class="allocation">
+                                        <img src="" alt="">
+                                        Allocated Funds: <span>50 ETH</span>
+                                    </div>
+                                    <button class="view-details-btn">
+                                        👁 View details
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="slide">
+                                <div class="slide-image">
+                                    <img src="https://cdn.prod.website-files.com/6579a21e6e85a9d1d08cb2d1/6728e65fb26d2eb9aa8496da_Clan%20Golem%20Grant%20Forms-p-1600.png"
+                                        alt="Clan" class="slide-image">
+                                </div>
+                                <div class="slide-content">
+                                    <h3>Clan</h3>
+                                    <span class="status-badge">Ongoing</span>
+                                    <p>Clan is an open-source tool that streamlines how you manage and connect your
+                                        devices in private network. With Clan, you can set up, secure, and maintain your
+                                        technology regardless of your technical expertise.</p>
+                                    <div class="allocation">
+                                        <img src="" alt="">
+                                        Allocated Funds: <span>600 ETH</span>
+                                    </div>
+                                    <button class="view-details-btn">
+                                        👁 View details
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div class="slide">
+                                <div class="slide-image">
+                                    <img src="https://cdn.prod.website-files.com/6579a21e6e85a9d1d08cb2d1/66cc39c017d4b0d4983dfe3b_Big%20Cover%20LCD.jpg"
+                                        alt="Web3 Pi" class="slide-image">
+                                </div>
+                                <div class="slide-content">
+                                    <h3>Web3 Pi</h3>
+                                    <span class="status-badge">Ongoing</span>
+                                    <p>Web3Pi is a project designed to make accessing and using Ethereum easier and more
+                                        affordable. It provides practical resources, hardware recommendations, and a
+                                        community to support setting up and managing private Ethereum nodes on Raspberry
+                                        Pi devices.</p>
+                                    <div class="allocation">
+                                        <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac3e245b9548c6072d9_simple-icons_ethereum1.svg"
+                                            alt="">
+                                        Allocated Funds: <span>150 ETH</span>
+                                    </div>
+                                    <button class="view-details-btn">
+                                        👁 View details
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation dots -->
+                    <div class="slider-controls">
+                        <label for="slide1" class="slider-dot"></label>
+                        <label for="slide2" class="slider-dot"></label>
+                        <label for="slide3" class="slider-dot"></label>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Kind of Projects Section -->
+    <section class="support-section">
+        <div class="support-grid">
+            <div class="support-content">
+                <h2>What kind of projects do we support?</h2>
+                <p>We support all kinds of projects that contribute to the Golem Network and its ecosystem!</p>
+                <p>This includes projects that extend the possibilities of the Golem Network, enrich its tooling or
+                    leverage Golem as an integral part of their infrastructure.</p>
+                <p>Contributions to the broader Ethereum ecosystem and ideas in the domain of decentralized computing
+                    are also welcome.</p>
+                <p><strong>Examples of such projects include:</strong></p>
+                <ul>
+                    <li>AI Development: Creating and enhancing AI models and platforms.</li>
+                    <li>Data Analysis: Utilizing decentralized computing for large-scale data processing.</li>
+                    <li>3D Rendering: High-quality rendering projects using decentralized resources.</li>
+                    <li>Scientific Simulations: Conducting complex simulations for scientific research.</li>
+                    <li>Cryptographic Research: Advancing cryptographic protocols and security.</li>
+                    <li style="opacity: 0.5;">Apps (dApps): Building innovative dApps that leverage compute on Golem
+                        nodes</li>
+                </ul>
+                <button class="reveal-btn">Reveal more ▼</button>
+            </div>
+            <div class="support-image">
+                <!-- Replace with actual diagram image -->
+                <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac6e245b9548c60750a_62446d07873fdef380bcb90c_Artboard%25202.svg.svg"
+                    alt="Network Diagram">
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Support Section -->
+    <section class="support-section" style="background: #f5f5f5;">
+        <div class="support-grid">
+            <div class="support-image">
+                <!-- Replace with actual diagram image -->
+                <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac6e245b9548c607504_62446d07873fdeddbabcb909_Artboard%25203.svg%20fill.svg"
+                    alt="Network">
+            </div>
+            <div class="support-content">
+                <h2>Who we support?</h2>
+                <p>We seek individuals and teams dedicated to advancing their solutions and making an impact.</p>
+                <p>We value those who bring forward-thinking ideas that expand the potential of the Golem Network,
+                    contribute to its ecosystem, or foster innovation within decentralized computing as a whole,
+                    including:</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac4e245b9548c6073e2_code_24dp_5F6368_FILL0_wght300_GRAD0_opsz24.svg"
+                                    alt="" class="icon"> Developers & Builders</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac4e245b9548c6073dd_search_24dp_5F6368_FILL0_wght300_GRAD0_opsz24.svg"
+                                    alt="" class="icon"> Scientists & Researchers</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac4e245b9548c6073d9_storefront_24dp_5F6368_FILL0_wght300_GRAD0_opsz24.svg"
+                                    alt="" class="icon"> Startups & Enterprenuers</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="apply-btn">Apply now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RFP Section -->
+    <section class="rfp-section">
+        <div class="rfp-content">
+            <h2>The Request for Proposals</h2>
+            <p>Our RFPs invite you to contribute directly to the Golem Network by tackling specific projects and
+                challenges outlined on our GitHub repository.</p>
+            <p>These RFPs highlight areas where innovative solutions are needed, offering you the opportunity to
+                significantly impact the growth of decentralized computing.</p>
+            <p>Visit our GitHub to explore open RFPs and find where your expertise can make a difference.</p>
+            <button class="github-btn">
+                <img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761842295/social_miksef.png" alt=""
+                    class="icon"> Explore Our RFPs on GitHub
+            </button>
+        </div>
+    </section>
+
+    <!-- How to Apply Section -->
+    <section class="apply-section">
+        <div class="apply-grid">
+            <div class="apply-left">
+                <h2>How to apply</h2>
+                <p>Interested in applying for funding for your project? Below, you'll find the steps and requirements
+                    for submitting an application. We encourage you to review these carefully to determine if your
+                    project aligns with our mission and eligibility criteria.</p>
+                <button class="submit-btn">Submit your application</button>
+            </div>
+            <div class="apply-steps">
+                <div class="step-card">
+                    <h3><span class="step-number">1.</span> Send your application</h3>
+                    <p>Outline your project idea, objectives, and how it aligns with our mission. Include relevant
+                        background information, technical specifications, and team qualifications.</p>
+                </div>
+                <div class="step-card">
+                    <h3><span class="step-number">2.</span> Review and Approval</h3>
+                    <p>The team will evaluate applications based on potential impact, feasibility, and alignment with
+                        strategic goals.</p>
+                </div>
+                <div class="step-card">
+                    <h3><span class="step-number">3.</span> Milestones and Funding</h3>
+                    <p>Once approved, we'll establish clear project milestones. Funding will be disbursed incrementally
+                        upon successful completion of each milestone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements and Eligibility Section -->
+    <section class="requirements-section">
+        <div class="requirements-grid">
+            <div class="requirement-box">
+                <h2><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac4e245b9548c6073e9_document%201.svg"
+                        alt=""> Required information</h2>
+                <p>To apply for funding and support from the Golem Ecosystem Fund, please ensure you provide the
+                    following documents:</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>1. Written Proposal</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>2. Budget Details</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>3. Timeline</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>4. Applicant Profiles</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>5. Proven Track Record</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="requirement-box">
+                <h2><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66cc0ac5e245b9548c6073f4_list--checked%201.svg"
+                        alt=""> Eligibility Criteria</h2>
+                <p>To be considered for funding and support from the Golem Ecosystem Fund, your project must meet the
+                    following eligibility criteria:</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>1. Alignment with Mission</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>2. Innovation and Impact</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>3. Technical Feasibility</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>4. Team Qualifications</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>5. Open Source Commitment</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3>6. Community Benefit</h3>
+                            <span class="accordion-icon">▼</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Final CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <div class="cta-text">
+                <div class="accelerate">Accelerate</div>
+                <h2>Support Your Project with the Golem Ecosystem Fund</h2>
+                <p>Apply Now and Join the Future of Decentralized Computing</p>
+            </div>
+            <button class="cta-btn">Submit your application</button>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <a href="#top" class="back-to-top">back to top</a>
+            </div>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#">Build on Golem</a></li>
+                        <li><a href="#">Become a Provider</a></li>
+                        <li><a href="#">Stats</a></li>
+                        <li><a href="#">AI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#">X.com</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">Reddit</a></li>
+                        <li><a href="#">Youtube</a></li>
+                        <li><a href="#">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>GLM</h4>
+                    <ul>
+                        <li><a href="#">Get GLM tokens</a></li>
+                        <li><a href="#">Migration</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">UIG</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                        <li><a href="#">Whitepaper</a></li>
+                        <li><a href="#">Brand assets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Overview</a></li>
+                        <li><a href="#">Team</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright © 2025 Golem Factory GmbH</p>
+                <p class="made-with">Made with <span style="color: #e74c3c;">♥</span> in Golem Factory <span
+                        class="swiss-flag">🇨🇭</span></p>
+            </div>
+        </div>
+    </footer>
+    <!-- GLM Token Modal -->
+    <input type="checkbox" id="glm-modal-toggle">
+
+    <div class="glm-modal-overlay">
+        <div class="glm-modal-container">
+            <div class="glm-modal-left">
+                <h2>Get your GLM</h2>
+                <p class="glm-modal-description">
+                    The GLM token is based on the ERC-20 standard and is<br>
+                    available on ETH and POLYGON networks.
+                </p>
+                <div class="glm-modal-links">
+                    <a href="https://www.coingecko.com" target="_blank" rel="noopener">view on CoinGecko</a>
+                    <a href="https://coinmarketcap.com" target="_blank" rel="noopener">view on CoinMarketCap</a>
+                </div>
+                <div class="glm-migration">
+                    <p>Swap GNT to GLM using our migration service:</p>
+                    <a href="https://migrate.golem.network" target="_blank" rel="noopener">migrate.golem.network</a>
+                </div>
+                <div class="glm-tabs">
+                    <div class="glm-tab">Etherscan</div>
+                    <div class="glm-tab">Polygonscan</div>
+                </div>
+                <h3 class="glm-markets-title">Markets</h3>
+                <div class="glm-markets-grid">
+                    <div class="glm-market-logo">
+                        <!-- Add market logo images -->
+                        <img src="gate-io.png" alt="Gate.io">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="huobi.png" alt="Huobi">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="binance.png" alt="Binance">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="okx.png" alt="OKX">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="kucoin.png" alt="Kucoin">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="upbit.png" alt="Upbit">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="uniswap.png" alt="Uniswap">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="coinbase.png" alt="Coinbase">
+                    </div>
+                </div>
+            </div>
+            <div class="glm-modal-right">
+                <label for="glm-modal-toggle" class="glm-modal-close">&times;</label>
+                <h2>Get GLM tokens and discover the decentralized computing power</h2>
+                <p class="glm-onboarding-text">
+                    Our intuitive onboarding platform will take you through every step so no prior knowledge of Web 3.0
+                    or crypto is needed.
+                </p>
+                <a href="#" class="glm-cta-button">Get Started</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

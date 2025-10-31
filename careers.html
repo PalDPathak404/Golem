@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golem - Careers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: white;
+            color: #1a1a2e;
+            overflow-x: hidden;
+        }
+        nav {
+            background: #1a2332;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #2a3342;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            width: 150px;
+            height: 150px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-family: 'Roboto Mono', monospace;
+        }
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: white;
+            transition: 0.3s;
+        }
+        #menu-checkbox {
+            display: none;
+        }
+        #glm-modal-toggle {
+            display: none;
+        }
+        .glm-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        #glm-modal-toggle:checked~.glm-modal-overlay {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .glm-modal-container {
+            display: flex;
+            width: 1100px;
+            height: 600px;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .glm-modal-left {
+            width: 55%;
+            padding: 22px 45px 40px 50px;
+            background: white;
+            overflow-y: auto;
+        }
+        .glm-modal-left h2 {
+            font-size: 52px;
+            color: #3d3dff;
+            font-weight: 400;
+            margin-bottom: 35px;
+            line-height: 1.1;
+        }
+        .glm-modal-description {
+            color: #4a5568;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+            font-family: 'Courier New', monospace;
+        }
+        .glm-modal-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 35px;
+        }
+        .glm-modal-links a {
+            color: #3d3dff;
+            text-decoration: none;
+            font-size: 15px;
+            display: inline-block;
+        }
+        .glm-modal-links a::after {
+            content: ' ↗';
+            font-size: 13px;
+        }
+        .glm-migration {
+            margin-bottom: 35px;
+        }
+        .glm-migration p {
+            color: #4a5568;
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+        .glm-migration a {
+            color: #3d3dff;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        .glm-migration a::after {
+            content: ' ↗';
+            font-size: 13px;
+        }
+        .glm-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .glm-tab {
+            color: #3d3dff;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            padding: 10px 20px;
+            background: #f0f0f5;
+            border-radius: 6px;
+        }
+        .glm-tab:first-child::after {
+            display: none;
+        }
+        .glm-tab:last-child {
+            opacity: 1;
+        }
+        .glm-markets-title {
+            color: #3d3dff;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+        .glm-markets-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px 20px;
+        }
+        .glm-market-logo {
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .glm-market-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .glm-modal-right {
+            width: 45%;
+            background: linear-gradient(160deg, #536171 0%, #394554 100%);
+            padding: 45px 45px 50px 45px;
+            color: white;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .glm-modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 36px;
+            height: 36px;
+            border: 2px solid white;
+            border-radius: 50%;
+            background: transparent;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            line-height: 1;
+        }
+        .glm-modal-close:hover {
+            background: white;
+            color: #394554;
+        }
+        .glm-modal-right h2 {
+            font-size: 34px;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 170px;
+            margin-top: 20px;
+        }
+        .glm-onboarding-text {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: auto;
+            color: #e2e8f0;
+        }
+        .glm-cta-button {
+            background: white;
+            color: #2d3748;
+            border: none;
+            padding: 16px 40px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 50px;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+        .glm-cta-button:hover {
+            background: #f7fafc;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        .hero {
+            min-height: 60vh;
+            background: url('https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/657201ccae29e25f6b000267_6a72402a-185c-4223-930f-6032853bd089%201.jpg') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 1100px;
+            padding: 0 40px;
+        }
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.3;
+            font-family: 'Inter', sans-serif;
+        }
+        .content-section {
+            padding: 100px 0;
+            background: #f8f8f8;
+        }
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .section-title {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2020cc;
+            margin-bottom: 35px;
+            font-family: 'Inter', sans-serif;
+        }
+        .section-text {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            font-family: 'Roboto Mono', monospace;
+            max-width: 900px;
+        }
+        .video-section {
+            padding: 80px 0;
+            background: white;
+        }
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #333;
+        }
+        .video-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .play-button::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 20px solid #333;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 5px;
+        }
+        .cookie-section {
+            padding: 120px 0;
+            background: #f8f8f8;
+        }
+        .after-hours-section {
+            padding: 100px 0;
+            background: white;
+        }
+        .slider-container {
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            margin-top: 60px;
+            padding: 0 40px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .slider-container::-webkit-scrollbar {
+            display: none;
+        }
+        .slider-wrapper {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+        }
+        .slide-item {
+            flex: 0 0 auto;
+            width: 450px;
+            height: 280px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .apply-section {
+            padding: 100px 0;
+            background: #f8f8f8;
+        }
+        .apply-text {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            font-family: 'Roboto Mono', monospace;
+        }
+        .apply-text a {
+            color: #2020cc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .apply-text a:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            background: #fafafa;
+            padding: 0;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .footer-top {
+            padding: 50px 0 30px;
+            text-align: right;
+            border-bottom: 1px solid #d5d5d5;
+        }
+        .back-to-top {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .back-to-top:hover {
+            color: #000;
+        }
+        .footer-content {
+            padding: 70px 0 60px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 80px;
+        }
+        .footer-column h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 24px;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column ul li {
+            margin-bottom: 14px;
+        }
+        .footer-column ul li a {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column ul li a:hover {
+            color: #000;
+        }
+        .footer-bottom {
+            padding: 35px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #d5d5d5;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 13px;
+            color: #999;
+        }
+        .made-with {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        @media (max-width: 968px) {
+            .nav-container {
+                padding: 0 20px;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(30, 35, 55, 0.98);
+                flex-direction: column;
+                padding: 40px 30px;
+                gap: 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+            }
+            .nav-links li {
+                width: 100%;
+                padding: 25px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .nav-links a {
+                font-size: 20px;
+            }
+            #menu-checkbox:checked~.nav-links {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .section-title {
+                font-size: 36px;
+            }
+            .slide-item {
+                width: 320px;
+                height: 200px;
+            }
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html"><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/62446d07873fde3688bcb8f6_Golem_Logo_Negative_RGB.svg" alt="" class="logo"></a>
+            </div>
+            <input type="checkbox" id="menu-checkbox">
+            <label for="menu-checkbox" class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="https://github.com/golemfactory/awesome-golem?tab=readme-ov-file">Projects</a></li>
+                <li><a href="ecosystem.html">Ecosystem</a></li>
+                <label for="glm-modal-toggle" style="cursor: pointer;color :white; font-family: 'Roboto Mono', monospace;font-size: 16px;font-weight: 500;">GLM Token</label>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="./careers.html">Careers</a></li>
+            </ul>
+        </div>
+    </nav>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Are you interested in using your skills to make a positive impact on the world?</h1>
+        </div>
+    </section>
+    <section class="content-section">
+        <div class="content-container">
+            <h2 class="section-title">Come join our team!</h2>
+            <p class="section-text">The Golem team plays a crucial role in creating open-source tools that empower decentralized computing of the future. Your ideas and efforts shape a future where technology is accessible, open, and shared by everyone.</p>
+        </div>
+    </section>
+    <section class="video-section">
+        <div class="video-container">
+            <div class="video-wrapper">
+                <div class="video-placeholder">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/645a622993ca2648cb9c25bc_hwlw19M_K9Q-SD-p-500.jpg" alt="Team Member">
+                    <div class="play-button"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="cookie-section">
+        <div class="content-container">
+            <h2 class="section-title">Accept Cookies to See all open positions</h2>
+        </div>
+    </section>
+    <section class="apply-section">
+        <div class="content-container">
+            <p class="apply-text">We're always looking for top talent.<br>If you want to send us your resume, please apply <a href="#">here</a> !</p>
+        </div>
+    </section>
+    <section class="after-hours-section">
+        <div class="content-container">
+            <h2 class="section-title">Golem after hours</h2>
+            <p class="section-text">Our team doesn't just work for a paycheck; they're passionate about fostering a vibrant team spirit outside working hours. From after-hours meetups to organizing team gatherings, our employees enjoy connecting and having fun!</p>
+        </div>
+        <div class="slider-container">
+            <div class="slider-wrapper">
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bc835b6b1f807e17f4641c_IMG20230821172443.jpg" alt="Team at beach">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bd17e3d4cae2024a70dfee_Screenshot_2024-02-02_at_13.03.53.jpg" alt="Office celebration">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bc835bcfb0eb14d2a9e092_IMG20230821193006.jpg" alt="Team at sunset">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bc835bea5ae3230fb9981c_IMG20230820214416.jpg" alt="Team activities">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bd17e331fd969a44591bb6_Screenshot_2024-02-02_at_13.04.38.jpg" alt="Gaming event">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bc835b044911761b4e7020_DSC_3629.jpg" alt="Bowling night">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bc835b2835ea18c703df3f_IMG_0120.jpg" alt="Costume party">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bc835bd167dc031df78ea0_IMG20220628192712.jpg" alt="Team fun">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bc835b2d93f0d88d58ad01_IMG20230604103352.jpg" alt="Team forest fun">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bd17e345d05d208f8ddc81_Screenshot_2024-02-02_at_13.05.17.jpg" alt="Team meeting">
+                </div>
+                <div class="slide-item">
+                    <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/65bc835bd9d20e4d09e20343_IMG20230603131949.jpg" alt="Team ON KAYA">
+                </div>
+            </div>
+        </div>
+    </section>
+    <input type="checkbox" id="glm-modal-toggle">
+    <div class="glm-modal-overlay">
+        <div class="glm-modal-container">
+            <div class="glm-modal-left">
+                <h2>Get your GLM</h2>
+                <p class="glm-modal-description">
+                    The GLM token is based on the ERC-20 standard and is<br>
+                    available on ETH and POLYGON networks.
+                </p>
+                <div class="glm-modal-links">
+                    <a href="https://www.coingecko.com" target="_blank" rel="noopener">view on CoinGecko</a>
+                    <a href="https://coinmarketcap.com" target="_blank" rel="noopener">view on CoinMarketCap</a>
+                </div>
+                <div class="glm-migration">
+                    <p>Swap GNT to GLM using our migration service:</p>
+                    <a href="https://migrate.golem.network" target="_blank" rel="noopener">migrate.golem.network</a>
+                </div>
+                <div class="glm-tabs">
+                    <div class="glm-tab">Etherscan</div>
+                    <div class="glm-tab">Polygonscan</div>
+                </div>
+                <h3 class="glm-markets-title">Markets</h3>
+                <div class="glm-markets-grid">
+                    <div class="glm-market-logo">
+                        <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66252fb30c3d156ecf74ebde_Frame%2012441.svg" alt="Gate.io">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66252fb3f3e57b34de42c9ca_Frame%2012442.svg" alt="Huobi">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66252fb4545c62a2659e5127_Frame%2012443.svg" alt="Binance">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66252fb381b6b0885aacce18_Frame%2012446.svg" alt="OKX">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66252fb39bf16dc9d0703c79_Frame%2012444.svg" alt="Kucoin">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66252fb47a4aea81f88f8847_Frame%2012445.svg" alt="Upbit">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/66252fb44f070cbfabd7b235_Frame%2012447.svg" alt="Uniswap">
+                    </div>
+                    <div class="glm-market-logo">
+                        <img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/6627aa22410f7c5079c86dd2_Uniswap%20Logo%20Wordmark-p-2000.png" alt="Coinbase">
+                    </div>
+                </div>
+            </div>
+            <div class="glm-modal-right">
+                <label for="glm-modal-toggle" class="glm-modal-close">&times;</label>
+                <h2>Get GLM tokens and discover the decentralized computing power</h2>
+                <p class="glm-onboarding-text">
+                    Our intuitive onboarding platform will take you through every step so no prior knowledge of Web 3.0 or crypto is needed.
+                </p>
+                <a href="#" class="glm-cta-button">Get Started</a>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <a href="#top" class="back-to-top">back to top</a>
+            </div>
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#">Build on Golem</a></li>
+                        <li><a href="#">Become a Provider</a></li>
+                        <li><a href="#">Stats</a></li>
+                        <li><a href="#">AI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#">X.com</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">Reddit</a></li>
+                        <li><a href="#">Youtube</a></li>
+                        <li><a href="#">GitHub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>GLM</h4>
+                    <ul>
+                        <li><a href="#">Get GLM tokens</a></li>
+                        <li><a href="#">Migration</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">UIG</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                        <li><a href="#">Whitepaper</a></li>
+                        <li><a href="#">Brand assets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Overview</a></li>
+                        <li><a href="#">Team</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright © 2025 Golem Factory GmbH</p>
+                <p class="made-with">Made with <span style="color: #e74c3c;">♥</span> in Golem Factory <span>🇨🇭</span></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golem - Developer Resources</title>
+    <link rel="icon" type="image/png" href="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/css/golem-network.shared.1bd7383df.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f1419;
+            color: white;
+            overflow-x: hidden;
+        }
+        nav {
+            background: #1a2332;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #2a3342;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .logo {
+            width: 130px;
+            height: 130px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #5b8ef4;
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .theme-toggle {
+            width: 20px;
+            height: 20px;
+            color: white;
+            cursor: pointer;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #0f1419;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #2a3342;
+        }
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: #999;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            width: 150px;
+        }
+        .search-box input:focus {
+            outline: none;
+        }
+        .kbd {
+            background: #2a3342;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: 'Roboto Mono', monospace;
+            color: #999;
+        }
+        .github-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .github-stats {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: #999;
+        }
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        .menu-toggle span {
+            width: 24px;
+            height: 2px;
+            background: white;
+        }
+        #menu-checkbox {
+            display: none;
+        }
+        .hero {
+            position: relative;
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1a2332 0%, #0f1419 100%);
+        }
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        .hero-content h1 .blue {
+            color: #5b8ef4;
+        }
+        .hero-content .subtitle {
+            font-size: 18px;
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+        .git {
+            width: 25px;
+            height: 25px;
+        }
+        .js {
+            width: 15px;
+            height: 19px;
+        }
+        .heroo {
+            width: 200px;
+            height: 200px;
+        }
+        .discord {
+            width: 18px;
+            height: 18px;
+        }
+        .icon {
+            width: 40px;
+            height: 40px;
+        }
+        .branch {
+            width: 20px;
+            height: 20px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-primary {
+            background: #5b8ef4;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #4a7de3;
+        }
+        .hero-image {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .hero-image img {
+            width: 770px;
+            height: 400px;
+        }
+        .start-section {
+            padding: 80px 0;
+            background: #0f1419;
+        }
+        .start-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .start-container h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .link-icon {
+            color: #5b8ef4;
+            font-size: 32px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .card {
+            background: #1a2332;
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #2a3342;
+        }
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        .card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .card p {
+            color: #aaa;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+        .community-section {
+            padding: 80px 0;
+            background: #1a2332;
+        }
+        .community-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .community-image img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+        .community-content h2 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+        .community-content p {
+            color: #aaa;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+        .docs-grid-section {
+            padding: 80px 0;
+            background: #0f1419;
+        }
+        .docs-grid-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+        }
+        .docs-column h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .docs-column .overview {
+            color: #5b8ef4;
+            font-size: 15px;
+            margin-bottom: 35px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+        .docs-section {
+            margin-bottom: 40px;
+        }
+        .docs-section h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+        .docs-section ul {
+            list-style: none;
+        }
+        .docs-section ul li {
+            margin-bottom: 10px;
+        }
+        .docs-section ul li a {
+            color: #7a9fdb;
+            font-size: 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .docs-section ul li a:hover {
+            color: #5b8ef4;
+        }
+        .footer {
+            background: #14191f;
+            padding: 50px 0;
+            border-top: 1px solid #2a3342;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .footer-logo {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 24px;
+            color: white;
+        }
+        .footer-text {
+            color: #666;
+            font-size: 14px;
+        }
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+        .footer-social a {
+            color: #666;
+            font-size: 20px;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        .footer-social a:hover {
+            color: #5b8ef4;
+        }
+        @media (max-width: 968px) {
+            .nav-container {
+                padding: 0 20px;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: #1a2332;
+                flex-direction: column;
+                padding: 40px;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s;
+            }
+            .nav-links li {
+                width: 100%;
+                padding: 20px 0;
+                border-bottom: 1px solid #2a3342;
+            }
+            #menu-checkbox:checked~.nav-links {
+                max-height: 100vh;
+            }
+            .search-box,
+            .github-link {
+                display: none;
+            }
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            .hero-image {
+                justify-content: center;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .community-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .community-content h2 {
+                font-size: 32px;
+            }
+            .docs-grid-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .footer-container {
+                flex-direction: column;
+                gap: 30px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <a href="index.html"><img src="https://cdn.prod.website-files.com/62446d07873fde065cbcb8d5/62446d07873fde3688bcb8f6_Golem_Logo_Negative_RGB.svg" alt="" class="logo"></a>
+                </div>
+                <input type="checkbox" id="menu-checkbox">
+                <label for="menu-checkbox" class="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#quickstarts">Quickstarts</a></li>
+                    <li><a href="#create">Create on Golem</a></li>
+                    <li><a href="#share">Share and Earn</a></li>
+                    <li><a href="#info">General Info</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <span class="theme-toggle">☀</span>
+                <div class="search-box">
+                    <input type="text" placeholder="Search">
+                </div>
+                <a href="#" class="github-link">
+                    <span><img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761829370/vc-git_icon-icons.com_50729_k5tvur.png" alt="" class="git"></span>
+                    <span>GitHub</span>
+                    <div class="github-stats">
+                        <span><img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761845700/star_mgnqm3.png" alt="" class="branch">365</span>
+                        <span><img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761845544/branch_n4ziwz.png" alt="" class="branch"> 58</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1><span class="blue">Golem</span> developer resources</h1>
+                <p class="subtitle">A creator's manual for Golem.<br>By developers, for developers.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">
+                        <img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761829567/js_filetype_icon_160987_unfpuu.png" alt="" class="js">
+                        JS docs</a>
+                    <a href="#" class="btn btn-primary">
+                        <img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761828106/python_icon_213814_fjiwa4.svg" alt=""> Python docs</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://docs.golem.network/_next/image?url=%2Fhero.png&w=1080&q=75" alt="Hero Image" class="heroo">
+            </div>
+        </div>
+    </section>
+    <section class="start-section">
+        <div class="start-container">
+            <h2>How would you like to start? <span class="link-icon"></span></h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div><img src="https://static.chaos.com/images/assets/000/011/840/original/icon-frame-white-power.svg?1607683765" alt="" class="card-icon"></div>
+                    <h3>Quickstart</h3>
+                    <p>Follow this tutorial to build & run an example app in the Golem Network in less than 10 minutes.</p>
+                    <a href="#" class="btn btn-primary">Try Golem</a>
+                </div>
+                <div class="card">
+                    <div><img src="https://cdn.prod.website-files.com/6846a9d27486554cbd2be350/6846a9d27486554cbd2be60d_Frame%202147223485%20(9).png" alt="" class="card-icon"></div>
+                    <h3>Create on Golem</h3>
+                    <p>Begin your adventure with decentralized computations, with comprehensive tutorials and guides.</p>
+                    <a href="#" class="btn btn-primary">Start building your app</a>
+                </div>
+                <div class="card">
+                    <div><img src="https://www.shutterstock.com/image-vector/four-square-letter-x-invisible-260nw-2081380423.jpg" alt="" class="card-icon"></div>
+                    <h3>Share and earn</h3>
+                    <p>Support the open-source movement and earn crypto by sharing your computer resources with the Golem Network.</p>
+                    <a href="#" class="btn btn-primary">Join the Golem Network</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="community-section">
+        <div class="community-container">
+            <div class="community-image">
+                <img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761841460/Screenshot_2025-10-30_215157-removebg-preview_wolcqw.png" alt="Community">
+            </div>
+            <div class="community-content">
+                <h2>We are building a new, open-source world that everyone has the right to enter</h2>
+                <p>We encourage innovation through collaboration. This project comes from the need of our heart. Join our community and be a part of Golem.</p>
+                <a href="#" class="btn btn-primary">
+                    <img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761830412/discord_icon_249830_afxj8p.png" alt="" class="discord"> Join on Discord</a>
+            </div>
+        </div>
+    </section>
+    <section class="docs-grid-section">
+        <div class="docs-grid-container">
+            <div class="docs-column">
+                <h3>JS Docs</h3>
+                <a href="#" class="overview">Overview →</a>
+                <div class="docs-section">
+                    <h4>Examples</h4>
+                    <ul>
+                        <li><a href="#">Introduction</a></li>
+                        <li><a href="#">Executing tasks</a></li>
+                        <li><a href="#">Composing tasks</a></li>
+                        <li><a href="#">Transferring data</a></li>
+                        <li><a href="#">Working with results</a></li>
+                        <li><a href="#">Selecting providers</a></li>
+                        <li><a href="#">Working with images</a></li>
+                        <li><a href="#">Using app-keys</a></li>
+                        <li><a href="#">Switching to mainnet</a></li>
+                    </ul>
+                </div>
+                <div class="docs-section">
+                    <h4>Tutorials</h4>
+                    <ul>
+                        <li><a href="#">Introduction</a></li>
+                        <li><a href="#">Quickstart Explained</a></li>
+                        <li><a href="#">Running parallel tasks</a></li>
+                        <li><a href="#">Running Golem from browser</a></li>
+                        <li><a href="#">Building custom image</a></li>
+                        <li><a href="#">Testing Golem Images</a></li>
+                    </ul>
+                </div>
+                <div class="docs-section">
+                    <h4>Guides</h4>
+                    <ul>
+                        <li><a href="#">Introduction</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="docs-column">
+                <h3>Ray on Golem Docs</h3>
+                <a href="#" class="overview">Overview →</a>
+                <div class="docs-section">
+                    <h4>Getting Started</h4>
+                    <ul>
+                        <li><a href="#">Introduction</a></li>
+                        <li><a href="#">Quickstart</a></li>
+                        <li><a href="#">Setup tutorial</a></li>
+                        <li><a href="#">Supported versions and other limitations</a></li>
+                    </ul>
+                </div>
+                <div class="docs-section">
+                    <h4>Tutorials</h4>
+                    <ul>
+                        <li><a href="#">Basic Ray tasks usage tutorial</a></li>
+                        <li><a href="#">Running on the mainnet</a></li>
+                        <li><a href="#">Accessing the Internet (outbound) tutorial</a></li>
+                    </ul>
+                </div>
+                <div class="docs-section">
+                    <h4>Ray on Golem tools</h4>
+                    <ul>
+                        <li><a href="#">Cluster yaml</a></li>
+                        <li><a href="#">Ray CLI</a></li>
+                        <li><a href="#">Ray on Golem CLI</a></li>
+                    </ul>
+                </div>
+                <div class="docs-section">
+                    <h4>Troubleshooting</h4>
+                    <ul>
+                        <li><a href="#">Troubleshooting</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="docs-column">
+                <h3>Learn Dapps</h3>
+                <a href="#" class="overview">Overview →</a>
+                <div class="docs-section">
+                    <h4>Guides</h4>
+                    <ul>
+                        <li><a href="#">Introduction</a></li>
+                        <li><a href="#">Quickstart</a></li>
+                        <li><a href="#">Hello World Dapp</a></li>
+                        <li><a href="#">Managing multiple dapps</a></li>
+                        <li><a href="#">Creating Golem Dapps</a></li>
+                        <li><a href="#">Differences between Docker containers and Golem VM runtime</a></li>
+                        <li><a href="#">Troubleshooting</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">golem</div>
+                <div class="footer-text">Copyright © 2025 Golem Factory GmbH</div>
+            </div>
+            <div class="footer-social">
+                <a href="#"><img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761842295/social_miksef.png" alt="" class="icon"></a>
+                <a href="#"><img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761843742/discord_1_nplvkh.png" alt="" class="icon"></a>
+                <a href="#"><img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761843692/reddit_1_rwhacy.png" alt="" class="icon"></a>
+                <a href="#"><img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761843638/youtube_1_sj9u7i.png" alt="" class="icon"></a>
+                <a href="#"><img src="https://res.cloudinary.com/diekdvh6t/image/upload/v1761843439/linkedin_2_vsmurs.png" alt="" class="icon"></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
